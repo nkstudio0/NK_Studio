@@ -1,0 +1,143 @@
+NK-Studio-Website
+│
+├── index.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>NK Studio | Photography & Videography</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>NK Studio</h1>
+  <p>Photography | Videography | Drone Shoots</p>
+</header>
+
+<div class="container">
+
+  <!-- Gallery Section -->
+  <div class="gallery">
+    <img src="assets/img1.jpg">
+    <img src="assets/img2.jpg">
+
+    <video controls>
+      <source src="assets/video1.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <!-- Booking Form -->
+  <div class="form-box">
+    <h2>Book Your Event</h2>
+
+    <input type="text" id="name" placeholder="Your Name">
+    <input type="text" id="phone" placeholder="Phone Number">
+    <input type="text" id="location" placeholder="Location">
+    <input type="text" id="days" placeholder="Event Days">
+
+    <label><input type="checkbox" id="photo"> Photography</label>
+    <label><input type="checkbox" id="video"> Videography</label>
+    <label><input type="checkbox" id="drone"> Drone Shoot</label>
+
+    <button onclick="sendBooking()">Send Booking</button>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+├── style.css
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #f2f2f2;
+}
+
+header {
+  background: black;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+.container {
+  display: flex;
+  padding: 20px;
+}
+
+.gallery {
+  width: 65%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.gallery img, .gallery video {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.form-box {
+  width: 35%;
+  background: white;
+  padding: 20px;
+  margin-left: 20px;
+  border-radius: 10px;
+}
+
+.form-box h2 {
+  margin-bottom: 10px;
+}
+
+.form-box input {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 10px;
+}
+
+.form-box label {
+  display: block;
+  margin: 5px 0;
+}
+
+button {
+  width: 100%;
+  padding: 10px;
+  background: black;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+├── script.js
+function sendBooking() {
+  let name = document.getElementById("name").value;
+  let phone = document.getElementById("phone").value;
+  let location = document.getElementById("location").value;
+  let days = document.getElementById("days").value;
+
+  let photo = document.getElementById("photo").checked ? "Yes" : "No";
+  let video = document.getElementById("video").checked ? "Yes" : "No";
+  let drone = document.getElementById("drone").checked ? "Yes" : "No";
+
+  let message =
+    `NK Studio Booking%0A
+Name: ${name}%0A
+Phone: ${phone}%0A
+Location: ${location}%0A
+Event Days: ${days}%0A
+Photography: ${photo}%0A
+Videography: ${video}%0A
+Drone: ${drone}`;
+
+  // WhatsApp
+  let whatsappURL = `https://wa.me/923156617127?text=${message}`;
+  window.open(whatsappURL, "_blank");
+
+  // Email
+  let emailURL = `mailto:aman2244me@gmail.com?subject=NK Studio Booking&body=${message}`;
+  window.location.href = emailURL;
+}
